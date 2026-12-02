@@ -44,6 +44,8 @@ void setup() {
 }
 
 void loop() {
+
+// APPUYER SUR BOUTON 1
     bouton.update();
 
     if (bouton.pressed())
@@ -57,8 +59,45 @@ void loop() {
     }
 }
 
-
+// APPUYER SUR BOUTON 2
     bouton2.update();
+
+    if (bouton2.pressed())
+{
+    digitalWrite(BROCHE_DEL2, HIGH);
+
+    if (digitalRead(BROCHE_DEL) == HIGH && digitalRead(BROCHE_DEL4) == LOW)
+    {
+        digitalWrite(BROCHE_DEL, LOW);
+        digitalWrite(BROCHE_DEL4, HIGH);
+    }
+}
+
+// APPUYER SUR BOUTON 3
     bouton3.update();
+
+    if (bouton3.pressed())
+{
+    digitalWrite(BROCHE_DEL3, HIGH);
+
+    if (digitalRead(BROCHE_DEL) == LOW && digitalRead(BROCHE_DEL2) == HIGH)
+    {
+        digitalWrite(BROCHE_DEL, HIGH);
+        digitalWrite(BROCHE_DEL2, LOW);
+    }
+}
+
+// APPUYER SUR BOUTON 4
     bouton4.update();
+
+    if (bouton4.pressed())
+{
+    digitalWrite(BROCHE_DEL4, HIGH);
+
+    if (digitalRead(BROCHE_DEL2) == HIGH && digitalRead(BROCHE_DEL3) == LOW)
+    {
+        digitalWrite(BROCHE_DEL2, LOW);
+        digitalWrite(BROCHE_DEL3, HIGH);
+    }
+}
 }
