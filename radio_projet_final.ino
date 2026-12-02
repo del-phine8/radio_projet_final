@@ -2,6 +2,10 @@
 
 #include <Arduino.h> 
 #include <Bounce2.h>
+#include <MicroOscSlip.h>
+#include <M5_Encoder.h>
+M5_Encoder monEncodeur;
+#include <Wire.h>
 
 
 MicroOscSlip<128> monOsc(&Serial);
@@ -24,6 +28,8 @@ Bounce2::Button bouton4;
 
 void setup() {
   Serial.begin(115200);
+    Wire.begin();
+    monEncodeur.begin();
 
   // BOUTON  PIN2 DEL PIN3
     bouton.attach(2, INPUT_PULLUP);  
@@ -119,6 +125,23 @@ if (digitalRead(BROCHE_DEL) == HIGH && digitalRead(BROCHE_DEL2) == HIGH && digit
 }else
 {
     digitalWrite(BROCHE_PUZZLE1, LOW);
+}
+
+monEncodeur.update();
+
+int changementEncodeur = monEncodeur.getEncoderChange();
+if (changementEncodeur != 0) // l’encodeur a été tourné
+{
+    monOsc.sendInt("/enc/rot", changementEncodeur);
+}
+
+if (monEncodeur.wasPressed())
+{
+    monOsc.sendInt("/enc/but", 1);
+}
+if (monEncodeur.wasReleased())
+{
+    monOsc.sendInt("/enc/but", 0);
 }
 }
 
