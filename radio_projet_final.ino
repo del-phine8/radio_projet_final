@@ -121,11 +121,16 @@ void loop()
     {
         digitalWrite(BROCHE_DEL2, HIGH);
 
-        if (digitalRead(BROCHE_DEL) == HIGH && digitalRead(BROCHE_DEL4) == LOW)
+        if (digitalRead(BROCHE_DEL) == HIGH)
         {
             digitalWrite(BROCHE_DEL, LOW);
+            
+        }
+        if (digitalRead(BROCHE_DEL4) == LOW)
+        {
             digitalWrite(BROCHE_DEL4, HIGH);
         }
+        
     }
 
     // APPUYER SUR BOUTON 3
@@ -135,11 +140,12 @@ void loop()
     {
         digitalWrite(BROCHE_DEL3, HIGH);
 
-        if (digitalRead(BROCHE_DEL) == LOW && digitalRead(BROCHE_DEL2) == HIGH)
+        if (digitalRead(BROCHE_DEL) == LOW)
         {
             digitalWrite(BROCHE_DEL, HIGH);
-            digitalWrite(BROCHE_DEL2, LOW);
+            
         }
+        
     }
 
     // APPUYER SUR BOUTON 4
@@ -149,11 +155,16 @@ void loop()
     {
         digitalWrite(BROCHE_DEL4, HIGH);
 
-        if (digitalRead(BROCHE_DEL2) == HIGH && digitalRead(BROCHE_DEL3) == LOW)
+        if (digitalRead(BROCHE_DEL2) == HIGH)
         {
             digitalWrite(BROCHE_DEL2, LOW);
+            
+        }
+        if (digitalRead(BROCHE_DEL3) == LOW)
+        {
             digitalWrite(BROCHE_DEL3, HIGH);
         }
+        
     }
 
     // LA VICTOIRE ?
